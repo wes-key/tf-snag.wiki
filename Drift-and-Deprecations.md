@@ -33,6 +33,10 @@ tf-snag -check all -plan plan.json -plan-log plan.jsonl
 
 **One finding per distinct notice.** A deprecation is keyed on its summary and detail. Every place in the configuration that triggers the same notice is grouped under one finding, with each location listed (`address (file:line)`).
 
+![The tf-snag tab's Deprecations view: two notices, one grouping three resources ("fixture_single +2"), each with a Warning badge and first-seen date](images/run-tab-deprecations.png)
+
+*"Argument is deprecated" is triggered by three resources, so it is one finding with the extra sites counted ("+2").*
+
 **Locations are relative to where the plan ran.** If Terraform ran with `-chdir=terraform`, pass `-plan-log-dir terraform` so the paths become repo-relative and links in the run tab and Scans tab resolve.
 
 **Matching is a substring.** A warning counts as a deprecation when its summary or detail contains "deprecat". A provider notice worded differently is missed.

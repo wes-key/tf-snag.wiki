@@ -12,6 +12,8 @@ Try `-wiki-dry-run` first: it prints the page and reports what would be written,
 
 ## The page
 
+![An Azure DevOps wiki page titled Exceptions, written by the tf-snag Build Service: five exceptions, an In effect table giving each rule's scope, reason, where it is defined, what it suppresses and since when, then the start of a Suppressing nothing section](images/exceptions-register.png)
+
 Rules are split into two tables:
 
 - **In effect**: rules suppressing a finding in this run, with how long that finding has been there (the age needs `-baseline`)

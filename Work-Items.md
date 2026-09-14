@@ -8,6 +8,10 @@ tf-snag -check all -plan plan.json -plan-log plan.jsonl -baseline prev.sarif \
 
 In a pipeline, set the `tf-snag@0` task's `workItems` input to `dry-run`, then `on`. Start with a dry run: `-ado-dry-run` (or `workItems: dry-run`) reports what would be raised and closed, and checks the token and permissions, without changing anything.
 
+![An Azure Boards task raised by tf-snag for a drifted key vault, tagged tf-snag, tf-snag-id and tf-snag-ignored, with Update and No longer ignored badges and a table of the changed tags attribute](images/work-item.png)
+
+*A work item raised by tf-snag. The `tf-snag-id-…` tag ties it to exactly one finding, and the description carries the drifted attributes, the finding's badges and a link back to the run.*
+
 ## One finding, one work item
 
 Every item tf-snag creates is tagged `tf-snag` and `tf-snag-id-<finding id>`, using the finding's stable id. Each run queries those tags, so **Azure DevOps itself is the record** of what has been raised, not a build artifact that can expire. The id comes from the resource address alone, so a finding keeps its item as the drifted values change.

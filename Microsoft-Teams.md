@@ -32,6 +32,8 @@ Microsoft has retired Office 365 connectors (*Incoming Webhook*), so tf-snag pos
 
 ## The card
 
+![A tf-snag Adaptive Card in a Teams channel: a red banner reading "9 resources changed outside Terraform, 2 deprecations", counts for drift, deprecations, new, ignored and pending, then an expanded list of drifted resources with Update and No longer ignored badges and first-seen links](images/teams-card.png)
+
 - A banner with the verdict: red for drift, amber for deprecations only, green for a clean run, then the counts
 - Drift and deprecations each in a **collapsed** group that expands in place, so the post stays glanceable
 - Each finding marked with its change (green create, red delete, amber update) and its attribute changes

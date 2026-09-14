@@ -2,6 +2,8 @@
 
 It is a single CLI that runs anywhere. In Azure DevOps it goes further, with optional pipeline tasks, a run tab, Boards work items, a wiki exceptions register and Teams alerts.
 
+![The tf-snag tab on an Azure DevOps pipeline run, listing nine resources changed outside Terraform with their module, change type and first-seen date](images/run-tab-drift.png)
+
 ## Start here
 
 - **[Getting Started](Getting-Started)**: install, first run, and a minimal pipeline

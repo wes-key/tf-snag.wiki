@@ -30,7 +30,11 @@ Drift marks the run **succeeded with issues**, not failed. A tool or plan error 
 
 ### The run tab
 
-The **tf-snag** tab splits findings into **Drift**, **Deprecations** and **Pending changes**, each with its count. Every finding shows:
+The **tf-snag** tab splits findings into **Drift**, **Deprecations** and **Pending changes**, each with its count.
+
+![The tf-snag tab's Drift view: a summary banner, then each drifted resource with a link to its .tf file, an Update badge and how long ago it was first seen](images/run-tab-drift.png)
+
+Every finding shows:
 
 - its attribute changes, or the deprecation's detail and locations
 - a *new* badge or its first-seen age, with a [baseline](Baselines-and-Provenance)
