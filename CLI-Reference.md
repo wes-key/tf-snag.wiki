@@ -77,4 +77,4 @@ Prefer the variables to the flags for secrets: a command line ends up in process
 
 ## Version
 
-`tf-snag -version` prints one line on stdout, e.g. `tf-snag 1.2.0 (a1b2c3d4e5f6) linux/amd64 go1.23.4`. Releases stamp the tag as the version. `-version` and `-help` also draw the tf-snag wordmark, on **stderr** so stdout stays parseable.
+`tf-snag -version` prints one line on stdout, e.g. `tf-snag 1.2.0 (a1b2c3d4e5f6) linux/amd64 go1.27.1`. Releases stamp the tag as the version. `-version` and `-help` also draw the tf-snag wordmark, on **stderr** so stdout stays parseable.

@@ -12,7 +12,7 @@ gh release download --repo wes-key/tf-snag --pattern tf-snag
 chmod +x tf-snag
 ```
 
-**Or build from source** (Go 1.23+):
+**Or build from source** (Go 1.27+):
 
 ```sh
 go install github.com/wes-key/tf-snag@latest
