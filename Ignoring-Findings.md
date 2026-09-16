@@ -13,9 +13,16 @@ drift:
 deprecations:
   - match: "live_trace_enabled"              # case-insensitive substring of summary + detail
     reason: "provider 4.0 upgrade tracked separately"
+retirements:
+  - id: azure-public-ip-basic-sku            # the catalogue entry, waived outright
+    reason: "CSES deployment, exempt from the retirement"
+  - address: module.legacy.azurerm_lb.edge   # just this resource
+    reason: "decommissioned in Q3, tracked in PLAT-412"
 ```
 
 A drift `address` is matched against both the full address and its trailing `type.name`, so `azurerm_role_assignment.*` also catches `module.x.azurerm_role_assignment.foo`.
+
+A retirement `id` waives the whole finding. A retirement `address` drops only that resource from it, and the finding is suppressed only once every instance has been waived — so a waiver for one resource cannot silence the other nine. See [Retirements](Retirements).
 
 ## Inline comments
 

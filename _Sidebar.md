@@ -6,6 +6,7 @@
 
 **How it works**
 - [Drift and Deprecations](Drift-and-Deprecations)
+- [Retirements](Retirements)
 - [Output Formats](Output-Formats)
 - [Baselines and Provenance](Baselines-and-Provenance)
 - [Ignoring Findings](Ignoring-Findings)

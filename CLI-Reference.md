@@ -10,11 +10,13 @@ tf-snag -plan plan.json [flags]
 | `-plan` | stdin | `terraform show -json` output |
 | `-plan-log` | | `terraform plan -json` NDJSON log. Required by `-check deprecations` |
 | `-plan-log-dir` | | directory `terraform plan` ran in, relative to the repo root. Prepended to deprecation file locations so their links resolve, e.g. `terraform` for `-chdir=terraform` |
-| `-check` | `drift` | `drift`, `deprecations`, a comma list, or `all` |
+| `-check` | `drift` | `drift`, `deprecations`, `retirements`, a comma list, or `all`. `all` is drift + deprecations; retirements are opt-in by name |
 | `-source` | | Terraform source directory. Findings carry the `.tf` file and line declaring each resource, and inline ignore comments are read |
 | `-ignore` | `.tf-snag-ignore.yml` in the working directory or `-source` | ignore rules file. See [Ignoring Findings](Ignoring-Findings) |
+| `-retirements` | built-in catalogue | retirement catalogue YAML to use **instead of** the one in the binary. See [Retirements](Retirements) |
+| `-retirements-fail-within` | | only let retirements within this many days trip `-exit-code`, e.g. `90d`. Everything is still reported |
 
-With `-check all`, drift reads `-plan` and deprecations read `-plan-log`. Only one of them can come from stdin.
+With `-check all`, drift reads `-plan` and deprecations read `-plan-log`. Only one of them can come from stdin. `-check retirements` reads `-plan` as well, and needs no other input: the catalogue ships inside the binary.
 
 ## Output
 
@@ -24,7 +26,7 @@ With `-check all`, drift reads `-plan` and deprecations read `-plan-log`. Only o
 | `-color` | `auto` | colour `text` output: `auto`, `always` or `never`. `auto` colours when stdout is a terminal and `NO_COLOR` is unset |
 | `-baseline` | | the previous run's `tf-snag.sarif`. See [Baselines and Provenance](Baselines-and-Provenance) |
 | `-run-url` | | this CI run's URL. Recorded against findings first seen in this run, and used for the Teams card's **View run** button |
-| `-exit-code` | `true` | exit `2` when an un-suppressed drift or deprecation is found |
+| `-exit-code` | `true` | exit `2` when an un-suppressed drift, deprecation or retirement is found |
 | `-version` | | print the version and exit |
 
 ## Microsoft Teams

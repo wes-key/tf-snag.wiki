@@ -13,7 +13,9 @@ To produce several formats, run tf-snag once per format with `-exit-code=false`,
 
 ## JSON
 
-The report carries a `schema` version, currently **2**: drift, deprecations and pending changes, ignore-rule suppression, per-finding `file` and `line` with `-source`, and with `-baseline` a `baseline_state` (`new` or `updated`) and `first_seen` timestamp on every finding. Findings tracked by a work item carry `work_item` and `work_item_url`.
+The report carries a `schema` version, currently **3**: drift, deprecations, retirements and pending changes, ignore-rule suppression, per-finding `file` and `line` with `-source`, and with `-baseline` a `baseline_state` (`new` or `updated`) and `first_seen` timestamp on every finding. Findings tracked by a work item carry `work_item` and `work_item_url`.
+
+Schema 3 added `retirements` — one object per catalogue entry, with its `retires_on`, `urgency`, `days` and the `instances` it matched — and `retirement_catalogue`, which says where the catalogue came from and how old it is. Both are present only when `-check retirements` ran. See [Retirements](Retirements).
 
 JSON lists live findings only. Absent ones appear in SARIF.
 
