@@ -103,7 +103,8 @@ Set **Checks** to one of the retirement options on the `tf-snag` task, and optio
 - task: tf-snag@0
   inputs:
     checks: 'drift,retirements'
-    retirementsFailWithin: '90'
+    retirementsFailWithin: '90'        # optional: only fail on what is close
+    retirementsFile: retirements.yaml  # optional: your catalogue instead of the built-in one
 ```
 
 Findings show in the **Retirements** pivot of the tf-snag tab, in the Teams card, and as one work item per retirement. See [Azure DevOps Pipelines](Azure-DevOps-Pipelines).

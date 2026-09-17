@@ -12,6 +12,7 @@ It is a single CLI that runs anywhere. In Azure DevOps it goes further, with opt
 ## How it works
 
 - **[Drift and Deprecations](Drift-and-Deprecations)**: what counts as drift, and how deprecations are found
+- **[Retirements](Retirements)**: which resources sit on a published Azure retirement notice, and how long you have left
 - **[Output Formats](Output-Formats)**: text, JSON, markdown, SARIF, JUnit and Teams
 - **[Baselines and Provenance](Baselines-and-Provenance)**: tracking findings across runs: new, updated, absent and first seen
 - **[Ignoring Findings](Ignoring-Findings)**: ignore files and inline comments
